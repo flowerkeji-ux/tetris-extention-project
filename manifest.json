@@ -3,18 +3,14 @@
     "name": "Tetris",
     "version": "1.0",
     "description": "Tetris as a Chrome extension.",
+    "permissions": ["sidePanel"],
+    "side_panel": {
+        "default_path": "popup.html"
+    },
     "background": {
-      "service_worker": "background.js"
+        "service_worker": "background.js"
     },
     "action": {
-  "side_panel": {
-      "default_path": "popup.html"
-    },
-    "permissions": ["sidePanel"],
-       "default_title": "Open Tetris",
-    
-
-
-
-  }
+        "default_title": "Open Tetris"
+    }
 }
