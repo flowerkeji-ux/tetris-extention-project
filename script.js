@@ -36,13 +36,13 @@ let pieces = [
 ];
 
 let colours = [
-    "rgb(255, 0, 0)",
     "rgb(255, 157, 0)",
-    "rgb(255, 255, 0)",
-    "rgb(0, 255, 0)",
-    "rgb(0, 0, 255)",
-    "rgb(157, 0, 255)",
-    "rgb(255, 0, 255)"
+    "rgb(244, 195, 89)",
+    "rgb(250, 250, 67)",
+    "rgb(201, 255, 115)",
+    "rgb(130, 241, 96)",
+    "rgb(105, 219, 250)",
+    "rgb(104, 163, 246)"
 ];
 
 let piece;
@@ -144,6 +144,26 @@ function collision(newX, newY, shape) {
     return false;
 }
 
+function fall() {
+
+     if (gameOver) {
+        return;
+    }
+
+    if (!collision(x, y + 1, piece)) {
+        y++;
+        
+    } else {
+        fix_position();
+        score += 10;
+        score_message.textContent = score;
+        clear_lines();
+        new_piece();
+    }
+
+    draw_board();
+}
+
  function moveDown() {
 
     if (gameOver) {
@@ -152,6 +172,9 @@ function collision(newX, newY, shape) {
 
     if (!collision(x, y + 1, piece)) {
         y++;
+            score += 2;
+    score_message.textContent = score;
+   
     } else {
         fix_position();
         score += 10;
@@ -229,7 +252,7 @@ function clear_lines() {
             board.splice(rows, 1);
             board.unshift(new Array(COLS).fill(0));
             score += 100;
-            score_message.textContent = "Score: " + score;
+            score_message.textContent = score;
 
             rows++;
         }
@@ -285,7 +308,7 @@ draw_board();
 setInterval(function() {
 
     if (!gameOver) {
-        moveDown();
+        fall();
     }
 
 }, 700);
